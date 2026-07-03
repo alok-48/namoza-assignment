@@ -429,6 +429,9 @@
       var nameError = document.getElementById('name-error');
       var phoneError = document.getElementById('phone-error');
 
+      window.dataLayer = window.dataLayer || [];
+      console.log('dataLayer initialized on load:', window.dataLayer);
+
       function clearErrors() {
         nameError.textContent = '';
         phoneError.textContent = '';
@@ -445,9 +448,11 @@
           form_name: 'consultation_form',
           lead_source: 'Landing Page'
         });
+        console.log('GTM event pushed:', window.dataLayer);
       }
 
       form.addEventListener('submit', function (event) {
+        console.log('consultation form submit event fired');
         event.preventDefault();
         clearErrors();
 
