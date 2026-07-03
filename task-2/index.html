@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OrthoNow | Expert Orthopaedic Opinion</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --primary: #1f4e79;
+      --primary-soft: #2f6fa8;
+      --accent: #00a86b;
+      --text: #102a43;
+      --muted: #527a95;
+      --radius: 22px;
+      --shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+      --max-width: 1040px;
+      --transition: 0.25s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+    }
+
+    .page-shell {
+      width: 100%;
+      max-width: var(--max-width);
+    }
+
+    header,
+    main,
+    footer {
+      width: 100%;
+    }
+
+    .hero {
+      background: linear-gradient(180deg, #ffffff 0%, #eef3f7 100%);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--primary);
+      margin-bottom: 24px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+    }
+
+    .hero-heading {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.02;
+    }
+
+    .hero-copy {
+      margin: 18px 0 28px;
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 24px;
+      border: none;
+      border-radius: 14px;
+      background: var(--primary);
+      color: white;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--transition), background var(--transition);
+      text-decoration: none;
+    }
+
+    .hero-cta:hover,
+    .hero-cta:focus-visible {
+      background: var(--primary-soft);
+      transform: translateY(-1px);
+    }
+
+    .trust-grid,
+    .benefits-grid {
+      display: grid;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .trust-card,
+    .benefit-card,
+    .form-card,
+    .thank-you-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .trust-card {
+      display: grid;
+      grid-template-columns: 1fr;
+      row-gap: 12px;
+    }
+
+    .stars {
+      font-size: 1.25rem;
+      color: #f6b93b;
+      letter-spacing: 0.1em;
+    }
+
+    .trust-copy {
+      margin: 0;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .trust-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .benefits-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .benefit-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      border: 1px solid #e3e9ef;
+    }
+
+    .benefit-mark {
+      min-width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-top: 2px;
+    }
+
+    .benefit-copy {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .form-card {
+      margin-top: 32px;
+    }
+
+    .form-card h2 {
+      margin: 0 0 16px;
+      font-size: 1.35rem;
+    }
+
+    .form-group {
+      display: grid;
+      gap: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      border: 1px solid #cdd5de;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 1rem;
+      background: #fbfdff;
+      color: var(--text);
+    }
+
+    input:focus {
+      outline: 2px solid rgba(0, 168, 107, 0.22);
+      border-color: var(--accent);
+    }
+
+    .form-actions {
+      margin-top: 20px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 15px 18px;
+      border: none;
+      border-radius: 14px;
+      background: var(--accent);
+      color: white;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: filter var(--transition);
+    }
+
+    .submit-btn:hover,
+    .submit-btn:focus-visible {
+      filter: brightness(1.05);
+    }
+
+    .hint {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .error-text {
+      color: #d64545;
+      font-size: 0.9rem;
+      margin: 4px 0 0;
+    }
+
+    .thank-you-card {
+      display: none;
+      text-align: center;
+      margin-top: 32px;
+    }
+
+    .thank-you-card.active {
+      display: block;
+    }
+
+    .thank-you-card p {
+      margin: 16px 0 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .thank-you-title {
+      margin: 0;
+      font-size: 1.5rem;
+      color: var(--primary);
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (min-width: 720px) {
+      body {
+        padding: 32px;
+      }
+
+      .hero {
+        padding: 40px 48px;
+      }
+
+      .page-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.9fr;
+        gap: 24px;
+        align-items: start;
+      }
+
+      .trust-benches {
+        display: grid;
+        gap: 24px;
+      }
+
+      .trust-grid,
+      .benefits-grid {
+        margin-top: 0;
+      }
+
+      .benefits-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .form-card {
+        margin-top: 0;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 320px;
+        gap: 32px;
+      }
+
+      .form-card {
+        margin-top: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Hero Section -->
+    <header class="hero">
+      <div>
+        <div class="brand" aria-label="OrthoNow logo">
+          <span class="brand-mark">ON</span>
+          <span>OrthoNow</span>
+        </div>
+        <h1 class="hero-heading">Get an expert orthopaedic opinion – book your consultation at OrthoNow.</h1>
+        <p class="hero-copy">Trusted care for knee and back pain in Bengaluru. Fast appointments, specialist-led treatment plans, and convenient clinic support for working professionals.</p>
+        <button class="hero-cta" type="button" onclick="document.getElementById('consultation-form').scrollIntoView({ behavior: 'smooth' })">Book Consultation</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Trust Section -->
+      <section class="trust-grid" aria-label="Trust indicators">
+        <article class="trust-card">
+          <div class="stars" aria-hidden="true">★★★★★</div>
+          <p class="trust-copy">Trusted by 5,000+ patients across Bengaluru for fast, reliable orthopaedic care.</p>
+          <div class="trust-list">
+            <span>9 Clinics across the city</span>
+            <span>Experienced orthopaedic specialists</span>
+            <span>Same-day consultation available</span>
+          </div>
+        </article>
+      </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-grid" aria-label="Key benefits">
+      <article class="benefit-card">
+        <div class="benefit-mark">✓</div>
+        <p class="benefit-copy">Same-day Consultation</p>
+      </article>
+      <article class="benefit-card">
+        <div class="benefit-mark">✓</div>
+        <p class="benefit-copy">Experienced Doctors</p>
+      </article>
+      <article class="benefit-card">
+        <div class="benefit-mark">✓</div>
+        <p class="benefit-copy">Convenient Clinic Locations</p>
+      </article>
+    </section>
+
+    <!-- Consultation Form -->
+    <section class="form-card" id="form-section">
+      <h2>Start your specialist review</h2>
+      <form id="consultation-form" novalidate>
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" placeholder="Enter your full name" required aria-describedby="name-error">
+          <div id="name-error" class="error-text" aria-live="polite"></div>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" inputmode="numeric" pattern="\d{10}" placeholder="10-digit mobile number" required aria-describedby="phone-error">
+          <div id="phone-error" class="error-text" aria-live="polite"></div>
+        </div>
+        <div class="form-actions">
+          <button class="submit-btn" type="submit">Request Consultation</button>
+        </div>
+      </form>
+      <p class="hint">A specialist will contact you within the next business hour to confirm the appointment.</p>
+    </section>
+
+    <!-- Thank You Section -->
+    <section class="thank-you-card" id="thank-you-card" aria-live="polite">
+      <h2 class="thank-you-title">Thank you!</h2>
+      <p>Your request has been received. Our team will call you shortly to book your orthopaedic consultation.</p>
+    </section>
+
+    </main>
+
+    <footer>
+      <p>OrthoNow · Bengaluru · Professional orthopaedic consultations for knee and back pain.</p>
+    </footer>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    (function () {
+      var form = document.getElementById('consultation-form');
+      var nameField = document.getElementById('name');
+      var phoneField = document.getElementById('phone');
+      var thankYouCard = document.getElementById('thank-you-card');
+      var formSection = document.getElementById('form-section');
+      var nameError = document.getElementById('name-error');
+      var phoneError = document.getElementById('phone-error');
+
+      function clearErrors() {
+        nameError.textContent = '';
+        phoneError.textContent = '';
+      }
+
+      function isValidPhone(value) {
+        return /^\d{10}$/.test(value.trim());
+      }
+
+      function pushGtmEvent() {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: 'consultation_form_submitted',
+          form_name: 'consultation_form',
+          lead_source: 'Landing Page'
+        });
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        clearErrors();
+
+        var nameValue = nameField.value.trim();
+        var phoneValue = phoneField.value.trim();
+        var valid = true;
+
+        if (!nameValue) {
+          nameError.textContent = 'Please enter your name.';
+          valid = false;
+        }
+
+        if (!isValidPhone(phoneValue)) {
+          phoneError.textContent = 'Enter a 10-digit phone number without spaces.';
+          valid = false;
+        }
+
+        if (!valid) {
+          return;
+        }
+
+        pushGtmEvent();
+        formSection.style.display = 'none';
+        thankYouCard.classList.add('active');
+      });
+    })();
+  </script>
+</body>
+</html>
